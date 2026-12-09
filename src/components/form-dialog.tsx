@@ -21,14 +21,31 @@ interface FormDialogProps {
   descricao?: string;
   onSubmit: (dados: FormData) => Promise<void>;
   children: ReactNode;
+  aberto?: boolean;
+  onAbertoChange?: (aberto: boolean) => void;
 }
 
 // Modal genérico de formulário: abre pelo `gatilho`, envia o FormData para
 // `onSubmit`, mostra erros da API e fecha sozinho em caso de sucesso.
-export function FormDialog({ gatilho, titulo, descricao, onSubmit, children }: FormDialogProps) {
-  const [aberto, setAberto] = useState(false);
+export function FormDialog({
+  gatilho,
+  titulo,
+  descricao,
+  onSubmit,
+  children,
+  aberto,
+  onAbertoChange,
+}: FormDialogProps) {
+  const [abertoInterno, setAbertoInterno] = useState(false);
   const [enviando, setEnviando] = useState(false);
   const [erro, setErro] = useState<string | null>(null);
+
+  const estaAberto = aberto ?? abertoInterno;
+
+  function alterarAberto(novoValor: boolean) {
+    if (aberto === undefined) setAbertoInterno(novoValor);
+    onAbertoChange?.(novoValor);
+  }
 
   async function enviar(evento: FormEvent<HTMLFormElement>) {
     evento.preventDefault();
@@ -36,7 +53,7 @@ export function FormDialog({ gatilho, titulo, descricao, onSubmit, children }: F
     setErro(null);
     try {
       await onSubmit(new FormData(evento.currentTarget));
-      setAberto(false);
+      alterarAberto(false);
     } catch (e) {
       setErro((e as Error).message);
     } finally {
@@ -46,9 +63,9 @@ export function FormDialog({ gatilho, titulo, descricao, onSubmit, children }: F
 
   return (
     <Dialog
-      open={aberto}
+      open={estaAberto}
       onOpenChange={(abrir) => {
-        setAberto(abrir);
+        alterarAberto(abrir);
         setErro(null);
       }}
     >
