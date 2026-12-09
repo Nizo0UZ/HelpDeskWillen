@@ -147,6 +147,7 @@ export default function ChamadoPage() {
             <Textarea
               name="solucao"
               rows={4}
+              className="max-h-48 overflow-y-auto"
               value={solucaoDialogo}
               onChange={(e) => setSolucaoDialogo(e.target.value)}
             />

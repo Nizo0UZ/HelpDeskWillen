@@ -70,18 +70,18 @@ export function FormDialog({
       }}
     >
       <DialogTrigger render={gatilho} />
-      <DialogContent className="sm:max-w-lg">
-        <form onSubmit={enviar} className="grid gap-4">
-          <DialogHeader>
+      <DialogContent className="flex max-h-[90vh] flex-col overflow-hidden sm:max-w-lg">
+        <form onSubmit={enviar} className="flex min-h-0 flex-1 flex-col gap-4">
+          <DialogHeader className="shrink-0">
             <DialogTitle>{titulo}</DialogTitle>
             {descricao && <DialogDescription>{descricao}</DialogDescription>}
           </DialogHeader>
 
-          {children}
+          <div className="grid min-h-0 flex-1 gap-4 overflow-y-auto p-0.5">{children}</div>
 
-          {erro && <p className="text-sm text-destructive">{erro}</p>}
+          {erro && <p className="shrink-0 text-sm text-destructive">{erro}</p>}
 
-          <DialogFooter>
+          <DialogFooter className="shrink-0">
             <DialogClose render={<Button type="button" variant="outline" />}>Cancelar</DialogClose>
             <Button type="submit" disabled={enviando}>
               {enviando && <Loader2 className="animate-spin" />}
